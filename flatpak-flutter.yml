@@ -1,0 +1,55 @@
+app-id: pl.smart_technologies.audioflex_user_app
+runtime: org.gnome.Platform
+runtime-version: '50'
+sdk: org.gnome.Sdk
+command: audioflex_user_app
+separate-locales: false
+finish-args:
+  - --share=network
+  - --socket=fallback-x11
+  - --socket=wayland
+  - --device=dri
+  - --share=ipc
+  - --talk-name=org.freedesktop.secrets
+cleanup:
+  - /include
+  - /lib/cmake
+  - /lib/pkgconfig
+modules:
+  - name: audioflex
+    buildsystem: simple
+    build-options:
+      arch:
+        x86_64:
+          env:
+            BUNDLE_PATH: build/linux/x64/release/bundle
+        aarch64:
+          env:
+            BUNDLE_PATH: build/linux/arm64/release/bundle
+    sources:
+      - type: git
+        url: https://github.com/Smart-Technologies-pl/AudioFlex-Flutter-User-App.git
+        tag: v0.7.100
+        commit: 3ea3835c7e591915ee236256041349480fae04ba
+        x-checker-data:
+          type: git
+          tag-pattern: ^v([\d.]+)$
+      - type: git
+        url: https://github.com/flutter/flutter.git
+        tag: 3.38.1
+        dest: flutter
+      - type: file
+        path: pl.smart_technologies.audioflex_user_app.desktop
+      - type: file
+        path: pl.smart_technologies.audioflex_user_app.metainfo.xml
+      - type: file
+        path: pl.smart_technologies.audioflex_user_app.png
+    build-commands:
+      - flutter config --no-cli-animations
+      - flutter build linux --release --no-pub --dart-define BACKEND_URL=https://backend.audioflex.online --dart-define APP_VERSION=0.7.100 --dart-define GIT_COMMIT=3ea3835 --dart-define ENV=prod --dart-define IS_CI_BUILD=true --dart-define FORCE_APP_UPDATE_PROMPT=false --dart-define "APP_DISPLAY_NAME=AudioFlex" --dart-define "APP_ID_SUFFIX=" --dart-define "APP_ICON_NAME=AppIcon" --dart-define "ANDROID_APP_ICON_NAME=icon"
+      - cp -a ${BUNDLE_PATH} /app/pl.smart_technologies.audioflex_user_app
+      - mkdir -p /app/bin
+      - ln -s /app/pl.smart_technologies.audioflex_user_app/audioflex_user_app /app/bin/audioflex_user_app
+      - install -Dm644 pl.smart_technologies.audioflex_user_app.desktop /app/share/applications/pl.smart_technologies.audioflex_user_app.desktop
+      - install -Dm644 pl.smart_technologies.audioflex_user_app.metainfo.xml /app/share/metainfo/pl.smart_technologies.audioflex_user_app.metainfo.xml
+      - install -Dm644 pl.smart_technologies.audioflex_user_app.png /app/share/icons/hicolor/512x512/apps/pl.smart_technologies.audioflex_user_app.png

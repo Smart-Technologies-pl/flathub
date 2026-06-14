@@ -1,0 +1,8 @@
+[Desktop Entry]
+Type=Application
+Name=AudioFlex
+Exec=audioflex_user_app %u
+Icon=pl.smart_technologies.audioflex_user_app
+Categories=AudioVideo;Audio;Network;
+Terminal=false
+StartupNotify=true

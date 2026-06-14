@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<component type="desktop-application">
+  <id>pl.smart_technologies.audioflex_user_app</id>
+  <name>AudioFlex</name>
+  <summary>Control panel for AudioFlex devices</summary>
+  <metadata_license>CC0-1.0</metadata_license>
+  <project_license>LicenseRef-proprietary=https://audioflex.pl</project_license>
+  <description>
+    <p>AudioFlex lets users manage AudioFlex devices, groups, streams, account settings, and subscription flows.</p>
+  </description>
+  <launchable type="desktop-id">pl.smart_technologies.audioflex_user_app.desktop</launchable>
+  <releases>
+    <release version="0.7.100" date="2026-06-14" />
+  </releases>
+  <content_rating type="oars-1.1" />
+  <url type="homepage">https://audioflex.pl</url>
+  <developer id="pl.smart-technologies">
+    <name>SMART TECHNOLOGIES SP. Z O.O.</name>
+  </developer>
+</component>
